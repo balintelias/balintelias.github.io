@@ -6,8 +6,35 @@
     <description>Recent content in Posts on homepage</description>
     <generator>Hugo</generator>
     <language>hu-HU</language>
-    <lastBuildDate>Mon, 21 Apr 2025 12:33:20 +0200</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 20:22:52 +0100</lastBuildDate>
     <atom:link href="http://balintelias.hu/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Halide</title>
+      <link>http://balintelias.hu/posts/halide/</link>
+      <pubDate>Mon, 07 Dec 2026 20:22:52 +0100</pubDate>
+      <guid>http://balintelias.hu/posts/halide/</guid>
+      <description>&lt;p&gt;TL;DR: I co-authored an Arm Learning Path about Halide last year. &lt;a href=&#34;https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/android_halide/&#34;&gt;Read more here.&lt;/a&gt;&lt;/p&gt;
+&lt;h1 id=&#34;disclaimer&#34;&gt;Disclaimer&lt;/h1&gt;
+&lt;p&gt;I&amp;rsquo;ve been putting off writing this post for almost exactly a year. So let&amp;rsquo;s get to it.&lt;/p&gt;
+&lt;h1 id=&#34;intro&#34;&gt;Intro&lt;/h1&gt;
+&lt;p&gt;Halide is an interesting new language for image processing.
+What you can use it for is decoupling the image processing algorithm from its schedule.
+Take the following C function:&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;void blur3x3(const uint8_t *src, uint8_t *dst, int width, int height)
+{
+    for (int y = 1; y &amp;lt; height - 1; y++) {
+        for (int x = 1; x &amp;lt; width - 1; x++) {
+            int sum = 0;
+            for (int dy = -1; dy &amp;lt;= 1; dy++)
+                for (int dx = -1; dx &amp;lt;= 1; dx++)
+                    sum += src[(y + dy) * width + (x + dx)];
+
+            dst[y * width + x] = sum / 9;
+        }
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;As you can see, the implementation of the algorithm (the outer and inner loops) clearly defines the order of operations - the schedule in Halide&amp;rsquo;s terms. To change the order of operations, we must change the algorithm by changing the loops.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>init</title>
       <link>http://balintelias.hu/posts/init/</link>

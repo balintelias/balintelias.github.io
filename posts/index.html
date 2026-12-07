@@ -133,6 +133,24 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Halide
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>TL;DR: I co-authored an Arm Learning Path about Halide last year. Read more here.
+Disclaimer I’ve been putting off writing this post for almost exactly a year. So let’s get to it.
+Intro Halide is an interesting new language for image processing. What you can use it for is decoupling the image processing algorithm from its schedule. Take the following C function:
+void blur3x3(const uint8_t *src, uint8_t *dst, int width, int height) { for (int y = 1; y &lt; height - 1; y&#43;&#43;) { for (int x = 1; x &lt; width - 1; x&#43;&#43;) { int sum = 0; for (int dy = -1; dy &lt;= 1; dy&#43;&#43;) for (int dx = -1; dx &lt;= 1; dx&#43;&#43;) sum &#43;= src[(y &#43; dy) * width &#43; (x &#43; dx)]; dst[y * width &#43; x] = sum / 9; } } } As you can see, the implementation of the algorithm (the outer and inner loops) clearly defines the order of operations - the schedule in Halide’s terms. To change the order of operations, we must change the algorithm by changing the loops.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-07T20:22:52+01:00'>2026. december 7.</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>elias</span></footer>
+  <a class="entry-link" aria-label="post link to Halide" href="http://balintelias.hu/posts/halide/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">init
     </h2>
   </header>
